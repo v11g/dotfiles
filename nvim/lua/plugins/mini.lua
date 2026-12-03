@@ -9,7 +9,21 @@ return {
     "nvim-mini/mini.ai",
     keys = { { "[f", desc = "Prev function" }, { "]f", desc = "Next function" } },
 
-    opts = function()
+    opts = function(_, opts)
+      -- treesitter textobjects (f, c, o) hard-error in buffers without a parser; return no match instead
+      for _, key in ipairs({ "o", "f", "c" }) do
+        local spec = (opts.custom_textobjects or {})[key]
+        if spec then
+          opts.custom_textobjects[key] = function(...)
+            local ok, parser = pcall(vim.treesitter.get_parser, 0, nil, { error = false })
+            if not (ok and parser) then
+              return {}
+            end
+            return spec(...)
+          end
+        end
+      end
+
       -- add treesitter jumping
       ---@param capture string
       ---@param start boolean
