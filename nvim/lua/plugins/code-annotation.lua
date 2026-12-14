@@ -3,8 +3,8 @@ local neogeo_opts = {}
 if not vim.g.vscode then
   neogeo_opts = {
     enabled = true,
-    -- Only use luasnip as snippet engine if that is not vscode
-    snippet_engine = "luasnip",
+    -- built-in vim.snippet; LazyVim no longer ships LuaSnip
+    snippet_engine = "nvim",
   }
 end
 
@@ -18,7 +18,9 @@ return {
     opts = neogeo_opts,
     cmd = "Neogen",
     keys = {
-      { "<leader>ci", "<cmd>Neogen<cr>", desc = "Neogen - Annotation generator" },
+      -- explicit types: plain :Neogen guesses "class" for functions with the current treesitter
+      { "<leader>ci", "<cmd>Neogen func<cr>", desc = "Neogen - Function docstring" },
+      { "<leader>cI", "<cmd>Neogen class<cr>", desc = "Neogen - Class docstring" },
     },
   },
 }

@@ -70,15 +70,5 @@ return {
       printf_statements = {},
       print_var_statements = {},
     },
-    config = function(_, options)
-      require("refactoring").setup(options)
-
-      local tele_status_ok, telescope = pcall(require, "telescope")
-      if not tele_status_ok then
-        return
-      end
-
-      telescope.load_extension("refactoring")
-    end,
   },
 }

@@ -64,7 +64,7 @@ keymap(
 )
 keymap("n", "q", "<Nop>", { noremap = true })
 
-keymap("n", "<leader>uD", function()
+keymap("n", "<leader>ue", function()
   Diagnostics.toggle_diagnostics_level()
 end, { noremap = true, silent = true, desc = "Toggle Diagnostics Level" })
 
@@ -160,13 +160,10 @@ keymap("i", "<A-Up>", "<Esc>:m .-2<CR>==gi", opts)
 keymap("v", "<A-Down>", ":m '>+1<CR>gv=gv", opts)
 keymap("v", "<A-Up>", ":m '<-2<CR>gv=gv", opts)
 
--- Show Lsp info
-keymap("n", "<leader>cl", "<cmd>LspInfo<CR>", opts)
-
 -- Gitsigns
 -- Add toggle gitsigns blame line
 if Util.has("gitsigns.nvim") then
-  keymap("n", "<leader>ub", "<cmd>lua require('gitsigns').toggle_current_line_blame()<CR>", {
+  keymap("n", "<leader>gT", "<cmd>lua require('gitsigns').toggle_current_line_blame()<CR>", {
     desc = "Toggle current line blame",
   })
 end
@@ -178,6 +175,20 @@ end
 keymap("n", "z0", "1z=", {
   desc = "Fix world under cursor",
 })
+
+-- Cheatsheet of coding hot keys
+keymap("n", "<leader>fk", function()
+  Snacks.win({
+    file = vim.fn.stdpath("config") .. "/cheatsheet.md",
+    width = 0.7,
+    height = 0.8,
+    border = "rounded",
+    title = " Hot keys ",
+    enter = true,
+    bo = { modifiable = false },
+    wo = { spell = false, wrap = false },
+  })
+end, { desc = "Hot keys cheatsheet" })
 
 -- Lazy Format Info
 keymap("n", "<leader>fI", "<cmd>LazyFormatInfo<CR>", {

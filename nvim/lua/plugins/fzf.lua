@@ -192,34 +192,6 @@ return {
       vim.lsp.handlers["callHierarchy/outgoingCalls"] = fzf_lua.lsp_outgoing_calls
     end,
     keys = {
-      -- Find file by grep
-      {
-        "<C-g>",
-        "<cmd> :FzfLua grep_project<CR>",
-        desc = "Find Grep",
-      },
-      {
-        "<C-g>",
-        function()
-          -- Grep visual selection in the current directory or lsp root or git root
-          local root_dir = require("lazyvim.util").root()
-          local fzf_lua = require("fzf-lua")
-          fzf_lua.setup({
-            grep = {
-              -- use `ctrl-r` to not override the `ctrl-g` regex toggle
-              actions = { ["ctrl-r"] = { fzf_lua.actions.toggle_ignore } },
-            },
-          })
-
-          fzf_lua.grep_visual({
-            cwd = root_dir,
-            rg_opts = "--column --hidden --smart-case --color=always --no-heading --line-number -g '!{.git,node_modules}/'",
-            multiprocess = true,
-          })
-        end,
-        desc = "Search Grep in visual selection",
-        mode = "v",
-      },
       {
         "<leader>sw",
         function()
@@ -413,6 +385,17 @@ return {
         "<leader>sS",
         "<cmd> :FzfLua lsp_live_workspace_symbols<CR>",
         desc = "LSP Workspace Symbols",
+      },
+      {
+        "<leader>sf",
+        function()
+          require("fzf-lua").lsp_document_symbols({
+            regex_filter = function(item)
+              return item.kind == "Function" or item.kind == "Method"
+            end,
+          })
+        end,
+        desc = "LSP Functions",
       },
       {
         "<leader>si",

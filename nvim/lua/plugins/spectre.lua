@@ -47,7 +47,7 @@ return {
       },
       -- Search on current file
       {
-        "<leader>sf",
+        "<leader>sF",
         ":lua require('spectre').open_file_search(_G.get_spectre_options({ select_word = true }))<CR>",
         desc = "Replace in current file",
       },

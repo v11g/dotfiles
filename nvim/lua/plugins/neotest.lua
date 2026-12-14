@@ -4,7 +4,6 @@ return {
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",
-      "antoinemadec/FixCursorHold.nvim",
       -- add adapter for neotest
       "nvim-neotest/neotest-python",
       "nvim-neotest/neotest-vim-test",

@@ -22,16 +22,17 @@ return {
     end)
 
     -- Add or skip adding a new cursor by matching word/selection
-    set({ "n", "x" }, "<leader>n", function()
+    -- kept off <leader>s / <leader>n: those are LazyVim's search group and notification history
+    set({ "n", "x" }, "<C-n>", function()
       mc.matchAddCursor(1)
     end)
-    set({ "n", "x" }, "<leader>s", function()
+    set({ "n", "x" }, "<leader>>", function()
       mc.matchSkipCursor(1)
     end)
-    set({ "n", "x" }, "<leader>N", function()
+    set({ "n", "x" }, "<C-p>", function()
       mc.matchAddCursor(-1)
     end)
-    set({ "n", "x" }, "<leader>S", function()
+    set({ "n", "x" }, "<leader><lt>", function()
       mc.matchSkipCursor(-1)
     end)
 

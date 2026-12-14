@@ -63,40 +63,6 @@ return {
           require("harpoon"):list():select(i)
         end, { noremap = true, silent = true, desc = "Harpoon select " .. i })
       end
-
-      -- Telescope integration
-      local tele_status_ok, _ = pcall(require, "telescope")
-      if not tele_status_ok then
-        return
-      end
-
-      local conf = require("telescope.config").values
-      local function toggle_telescope(harpoon_files)
-        local file_paths = {}
-        for _, item in ipairs(harpoon_files.items) do
-          table.insert(file_paths, item.value)
-        end
-
-        if #file_paths == 0 then
-          vim.notify("No mark found", vim.log.levels.INFO, { title = "Harpoon" })
-          return
-        end
-
-        require("telescope.pickers")
-          .new({}, {
-            prompt_title = "Harpoon",
-            finder = require("telescope.finders").new_table({
-              results = file_paths,
-            }),
-            previewer = conf.file_previewer({}),
-            sorter = conf.generic_sorter({}),
-          })
-          :find()
-      end
-
-      vim.keymap.set("n", "<leader>fm", function()
-        toggle_telescope(harpoon:list())
-      end, { desc = "Open harpoon window" })
     end,
   },
 }
