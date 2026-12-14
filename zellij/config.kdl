@@ -212,7 +212,8 @@ keybinds clear-defaults=true {
 // changing these requires a restart to take effect
 plugins {
     about location="zellij:about"
-    compact-bar location="zellij:compact-bar"
+    // zellaude: tab bar that shows Claude Code activity per tab (pinned release)
+    compact-bar location="https://github.com/ishefi/zellaude/releases/download/v0.5.1/zellaude.wasm"
     configuration location="zellij:configuration"
     filepicker location="zellij:strider" {
         cwd "/"

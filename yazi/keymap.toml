@@ -1,0 +1,4 @@
+[[mgr.prepend_keymap]]
+on   = [ "g", "w" ]
+run  = "cd ~/WIP"
+desc = "Go to ~/WIP"

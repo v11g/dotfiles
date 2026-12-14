@@ -61,6 +61,22 @@ link_config() { # $1 name under ~/.config
   echo "==> linked ~/.config/$1"
 }
 
+install_cli_tools() {
+  if ! command -v brew >/dev/null; then
+    echo "!! brew missing, skipped yazi/delta/atuin" >&2
+    return
+  fi
+  brew install yazi git-delta atuin workmux
+}
+
+hook_git_and_zsh() {
+  local inc="$DOTFILES/git/delta.gitconfig" src="source $DOTFILES/zsh/atuin.zsh"
+  git config --global --get-all include.path | grep -qxF "$inc" ||
+    git config --global --add include.path "$inc"
+  grep -qxF "$src" "$HOME/.zshrc" 2>/dev/null || echo "$src" >>"$HOME/.zshrc"
+  echo "==> git uses delta, zsh loads atuin"
+}
+
 install_fonts() {
   mkdir -p "$HOME/.local/share/fonts"
   cp "$DOTFILES"/fonts/*.ttf "$HOME/.local/share/fonts/"
@@ -71,8 +87,10 @@ install_fonts() {
 install_zellij
 install_nvim
 install_fonts
-for c in alacritty zellij nvim; do link_config "$c"; done
+for c in alacritty zellij nvim yazi; do link_config "$c"; done
 ln -sfn "$DOTFILES/bin/dots" "$BIN/dots"
+install_cli_tools
+hook_git_and_zsh
 install_alacritty || echo "!! alacritty skipped, see message above"
 
 # rust editor tooling (go/python/node toolchains come from your version manager, e.g. mise)
