@@ -66,7 +66,7 @@ install_cli_tools() {
     echo "!! brew missing, skipped yazi/delta/atuin" >&2
     return
   fi
-  brew install yazi git-delta atuin workmux
+  brew install yazi git-delta atuin workmux chafa
 }
 
 hook_git_and_zsh() {
