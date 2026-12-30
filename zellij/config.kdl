@@ -404,6 +404,9 @@ scrollback_editor "nvim"
 // 
 // serialization_interval 10000
  
+// Save claude panes as `claude --resume <id>` so attach reopens the same chat
+post_command_discovery_hook "$HOME/.config/zellij/claude-resume-hook.sh"
+ 
 // Enable or disable writing of session metadata to disk (if disabled, other sessions might not know
 // metadata info on this session)
 // (Requires restart)

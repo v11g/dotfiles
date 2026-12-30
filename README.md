@@ -34,7 +34,7 @@ Re-running is safe. To bump a version, change the number at the top of `install.
 | `fonts/` | MesloLGS Nerd Font |
 | `yazi/` | file manager keys (`gw` → ~/WIP) |
 | `git/` | delta as git pager |
-| `zsh/` | atuin on Ctrl+R |
+| `zsh/` | atuin on Ctrl+R, claude chats that survive zellij resurrect |
 
 ## Note
 

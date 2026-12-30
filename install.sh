@@ -70,11 +70,14 @@ install_cli_tools() {
 }
 
 hook_git_and_zsh() {
-  local inc="$DOTFILES/git/delta.gitconfig" src="source $DOTFILES/zsh/atuin.zsh"
+  local inc="$DOTFILES/git/delta.gitconfig" f src
   git config --global --get-all include.path | grep -qxF "$inc" ||
     git config --global --add include.path "$inc"
-  grep -qxF "$src" "$HOME/.zshrc" 2>/dev/null || echo "$src" >>"$HOME/.zshrc"
-  echo "==> git uses delta, zsh loads atuin"
+  for f in atuin claude; do
+    src="source $DOTFILES/zsh/$f.zsh"
+    grep -qxF "$src" "$HOME/.zshrc" 2>/dev/null || echo "$src" >>"$HOME/.zshrc"
+  done
+  echo "==> git uses delta, zsh loads atuin and claude"
 }
 
 install_fonts() {
