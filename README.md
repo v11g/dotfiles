@@ -22,6 +22,8 @@ The script:
 
 It also adds a `dots` command: after changing any config, run `dots "what changed"` to commit and push. The playbook's daily timer also runs `dots` at 12:00.
 
+And a `zz` command: after a reboot, `zz` re-opens every zellij session that had a window open. A timer saves that list every 5 minutes; `zz off` saves it and powers off.
+
 Re-running is safe. To bump a version, change the number at the top of `install.sh`.
 
 ## Layout
@@ -34,6 +36,7 @@ Re-running is safe. To bump a version, change the number at the top of `install.
 | `fonts/` | MesloLGS Nerd Font |
 | `yazi/` | file manager keys (`gw` → ~/WIP) |
 | `git/` | delta as git pager |
+| `systemd/` | timer that saves the open zellij sessions for `zz` |
 | `zsh/` | atuin on Ctrl+R, claude chats that survive zellij resurrect |
 
 ## Note

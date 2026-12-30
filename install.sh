@@ -87,11 +87,21 @@ install_fonts() {
   echo "==> fonts installed"
 }
 
+link_zz() {
+  local units="$HOME/.config/systemd/user" u
+  ln -sfn "$DOTFILES/bin/zz" "$BIN/zz"
+  mkdir -p "$units"
+  for u in zz-save.service zz-save.timer; do ln -sfn "$DOTFILES/systemd/$u" "$units/$u"; done
+  systemctl --user daemon-reload && systemctl --user enable --now zz-save.timer ||
+    echo "!! zz-save.timer not started, run: systemctl --user enable --now zz-save.timer" >&2
+}
+
 install_zellij
 install_nvim
 install_fonts
 for c in alacritty zellij nvim yazi; do link_config "$c"; done
 ln -sfn "$DOTFILES/bin/dots" "$BIN/dots"
+link_zz
 install_cli_tools
 hook_git_and_zsh
 install_alacritty || echo "!! alacritty skipped, see message above"

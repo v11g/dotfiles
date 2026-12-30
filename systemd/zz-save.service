@@ -1,0 +1,6 @@
+[Unit]
+Description=Save open zellij sessions for zz
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/zz save

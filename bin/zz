@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# zz       re-open the zellij sessions that had a window open before the last reboot
+# zz save  record the sessions with a window open now (run by zz-save.timer)
+# zz off   save, then ask GNOME to power off
+PATH="$HOME/.local/bin:$PATH" # the systemd PATH can find another zellij first
+dir="$HOME/.local/state/zz"
+boot=$(cat /proc/sys/kernel/random/boot_id)
+mkdir -p "$dir"
+
+has_window() {
+  [ "$(timeout 5 zellij --session "$1" action list-clients 2>/dev/null </dev/null | tail -n +2 | wc -l)" -gt 0 ]
+}
+
+open_now() {
+  zellij list-sessions --no-formatting 2>/dev/null | grep -v '(EXITED' | awk '{print $1}' | {
+    while read -r s; do { has_window "$s" && echo "$s"; } & done
+    wait
+  }
+}
+
+now=$(open_now)
+case "${1:-}" in
+  save | off)
+    # One file per boot, so a fresh boot never overwrites yesterday's list.
+    [ -z "$now" ] || echo "$now" >"$dir/$boot"
+    [ "$1" = save ] || gnome-session-quit --power-off
+    exit
+    ;;
+  "") ;;
+  *) echo "usage: zz [save|off]" >&2; exit 2 ;;
+esac
+
+last=$(ls -t "$dir" | grep -vx "$boot" | head -1)
+[ -n "$last" ] || { echo "zz: no list from before the last reboot yet"; exit 1; }
+while read -r s; do
+  grep -qxF -- "$s" <<<"$now" && continue
+  echo "opening $s"
+  env -u ZELLIJ -u ZELLIJ_SESSION_NAME -u ZELLIJ_PANE_ID \
+    setsid alacritty -e zellij attach "$s" >/dev/null 2>&1 </dev/null &
+done <"$dir/$last"
